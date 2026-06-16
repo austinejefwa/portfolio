@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Austine Jefwa | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050a18;
+    --bg2: #0a1628;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(0,212,255,0.15);
+  }
+  .light {
+    --bg: #f0f4ff;
+    --bg2: #e2e8f0;
+    --accent: #0066cc;
+    --accent2: #7c3aed;
+    --accent3: #059669;
+    --text: #0f172a;
+    --text2: #475569;
+    --card: rgba(0,0,0,0.04);
+    --border: rgba(0,102,204,0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: all 0.4s ease;
+    overflow-x: hidden;
+  }
+  #canvas3d {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5,10,24,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .light nav { background: rgba(240,244,255,0.85); }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    letter-spacing: 0.05em;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .theme-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: all 0.3s;
+  }
+  .theme-btn:hover { background: var(--accent); color: #fff; }
+  section { position: relative; z-index: 1; }
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    text-align: center;
+  }
+  .hero-content { max-width: 900px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent);
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeInDown 1s ease;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 1s ease 0.2s both;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+  }
+  .hero-sub {
+    font-size: 1.2rem;
+    color: var(--text2);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    animation: fadeInUp 1s ease 0.4s both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s ease 0.6s both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(0,212,255,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(0,212,255,0.5); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text2);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    animation: bounce 2s infinite;
+  }
+  .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--accent), transparent); }
+  .stats {
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-label { color: var(--text2); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.3rem; }
+  .about {
+    padding: 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .section-label { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; font-weight: 600; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.5rem; }
+  .about-text { color: var(--text2); line-height: 1.8; font-size: 1rem; margin-bottom: 1.5rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .tag { background: var(--card); border: 1px solid var(--border); color: var(--accent); padding: 0.4rem 1rem; border-radius: 2rem; font-size: 0.8rem; font-weight: 500; }
+  .sphere-container { display: flex; justify-content: center; align-items: center; height: 400px; }
+  #skillSphere { border-radius: 50%; }
+  .skills-section { padding: 6rem 4rem; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .skills-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; transition: all 0.3s; cursor: default; }
+  .skill-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 40px rgba(0,212,255,0.1); }
+  .skill-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .skill-name { font-weight: 600; margin-bottom: 0.75rem; font-size: 0.95rem; }
+  .skill-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0%; transition: width 1.5s ease; }
+  .skill-percent { font-size: 0.75rem; color: var(--text2); margin-top: 0.4rem; text-align: right; }
+  .projects { padding: 6rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .projects-header { text-align: center; margin-bottom: 4rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 1.2rem; overflow: hidden; transition: all 0.4s; position: relative; }
+  .project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,212,255,0.15); border-color: var(--accent); }
+  .project-visual { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; overflow: hidden; }
+  .project-visual canvas { position: absolute; top: 0; left: 0; }
+  .project-info { padding: 1.5rem; }
+  .project-category { color: var(--accent); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 600; }
+  .project-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .project-desc { color: var(--text2); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tech-tag { background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3); color: var(--accent2); padding: 0.25rem 0.75rem; border-radius: 2rem; font-size: 0.75rem; font-weight: 500; }
+  .contact { padding: 6rem 4rem; background: var(--bg2); border-top: 1px solid var(--border); }
+  .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .contact-form { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.2rem; text-align: left; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label { font-size: 0.85rem; color: var(--text2); font-weight: 500; letter-spacing: 0.05em; }
+  .form-group input, .form-group textarea { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 0.85rem 1rem; border-radius: 0.5rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; transition: all 0.3s; outline: none; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,212,255,0.1); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; padding: 1rem 2rem; border: none; border-radius: 0.5rem; font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,212,255,0.3); }
+  .form-success { display: none; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: var(--accent3); padding: 1rem; border-radius: 0.5rem; text-align: center; font-weight: 500; }
+  footer { padding: 2rem 4rem; text-align: center; color: var(--text2); font-size: 0.85rem; border-top: 1px solid var(--border); }
+  footer span { color: var(--accent); }
+  .cursor { width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: all 0.1s ease; transform: translate(-50%, -50%); }
+  .cursor-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links a { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .about { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2rem; }
+    .stats { padding: 3rem 1.5rem; }
+    .skills-section, .projects, .contact { padding: 4rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .sphere-container { height: 280px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas3d"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<nav>
+  <div class="logo">AJ</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌍 Based in Mombasa, Kenya</div>
+    <h1>Austine<br><span>Jefwa</span></h1>
+    <p class="hero-sub">Urban Developer · Data Intelligence Architect · Entrepreneur building Africa's next generation of smart financial infrastructure.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Let's Talk</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>SCROLL</span><div class="scroll-line"></div></div>
+</section>
+<div class="stats">
+  <div class="stat-item reveal"><div class="stat-number" data-target="5">0</div><div class="stat-label">Years Experience</div></div>
+  <div class="stat-item reveal"><div class="stat-number" data-target="20">0</div><div class="stat-label">Projects Completed</div></div>
+  <div class="stat-item reveal"><div class="stat-number" data-target="4">0</div><div class="stat-label">East Africa Countries</div></div>
+  <div class="stat-item reveal"><div class="stat-number" data-target="100">0</div><div class="stat-label">% Committed</div></div>
+</div>
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">Building the Future of Urban & Financial Africa</h2>
+    <p class="about-text">I'm Austine Jefwa, an entrepreneur, urban development strategist, and data intelligence architect based in Mombasa, Kenya.</p>
+    <p class="about-text">From designing smart city master plans for Eldoret to building PayAssure — a supply chain financial intelligence platform for East Africa's FMCG and pharmaceutical sectors.</p>
+    <div class="about-tags">
+      <span class="tag">Urban Planning</span><span class="tag">FinTech</span><span class="tag">Data Analytics</span><span class="tag">Power BI</span><span class="tag">Python</span><span class="tag">East Africa</span>
+    </div>
+  </div>
+  <div class="sphere-container reveal"><canvas id="skillSphere" width="380" height="380"></canvas></div>
+</section>
+<section class="skills-section" id="skills">
+  <div class="skills-header reveal"><div class="section-label">Expertise</div><h2 class="section-title">Skills & Tools</h2></div>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="skill-icon">📊</div><div class="skill-name">Power BI & Data Visualization</div><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div><div class="skill-percent">90%</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🐍</div><div class="skill-name">Python Programming</div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div><div class="skill-percent">75%</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🏙️</div><div class="skill-name">Urban Development & Planning</div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div><div class="skill-percent">88%</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">💰</div><div class="skill-name">FinTech & Supply Chain Finance</div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div><div class="skill-percent">85%</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🌐</div><div class="skill-name">Web Development</div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div><div class="skill-percent">70%</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🎯</div><div class="skill-name">Strategic Business Development</div><div class="skill-bar"><div class="skill-fill" data-width="92"></div></div><div class="skill-percent">92%</div></div>
+  </div>
+</section>
+<section class="projects" id="projects">
+  <div class="projects-header reveal"><div class="section-label">Portfolio</div><h2 class="section-title">Featured Projects</h2></div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-visual" style="background: linear-gradient(135deg, #0a1628, #1a2a4a);"><canvas id="proj1canvas" width="340" height="200"></canvas></div>
+      <div class="project-info"><div class="project-category">FinTech · East Africa</div><div class="project-title">PayAssure</div><p class="project-desc">Supply chain financial intelligence platform for Kenya's FMCG and pharmaceutical sectors with real-time revenue splitting.</p><div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">Data Analytics</span><span class="tech-tag">React</span></div></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-visual" style="background: linear-gradient(135deg, #0d1f0d, #1a3a1a);"><canvas id="proj2canvas" width="340" height="200"></canvas></div>
+      <div class="project-info"><div class="project-category">Urban Planning · Eldoret</div><div class="project-title">Weka Mawe — Eldoret 2040</div><p class="project-desc">3D urban master plan vision for Eldoret City targeting East Africa's Green Gateway by 2040.</p><div class="project-tech"><span class="tech-tag">Urban Design</span><span class="tech-tag">GIS</span><span class="tech-tag">Smart City</span></div></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-visual" style="background: linear-gradient(135deg, #1a0a28, #2d1a4a);"><canvas id="proj3canvas" width="340" height="200"></canvas></div>
+      <div class="project-info"><div class="project-category">Data · Business Intelligence</div><div class="project-title">Kenya FMCG Sales Dashboard</div><p class="project-desc">Interactive Power BI dashboard tracking sales across 4 Kenya regions with live slicers and KPI cards.</p><div class="project-tech"><span class="tech-tag">Power BI</span><span class="tech-tag">Excel</span><span class="tech-tag">DAX</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal"><div class="section-label">Get In Touch</div><h2 class="section-title">Let's Build Something Together</h2><p style="color: var(--text2); margin-top: 1rem; line-height: 1.7;">Whether it's a data project, urban development collaboration, or FinTech partnership.</p></div>
+    <form class="contact-form reveal" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="John Kamau" required></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com" required></div>
+      </div>
+      <div class="form-group"><label>Subject</label><input type="text" placeholder="Project collaboration..." required></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your project..." required></textarea></div>
+      <button type="submit" class="form-submit">Send Message →</button>
+      <div class="form-success" id="formSuccess">✅ Message sent! I'll get back to you within 24 hours.</div>
+    </form>
+  </div>
+</section>
+<footer><p>© 2024 <span>Austine Jefwa</span> · Mombasa, Kenya · Built with passion for Africa 🌍</p></footer>
+<script>
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.body.classList.toggle('light', !isDark);
+  document.querySelector('.theme-btn').textContent = isDark ? '🌙 Dark' : '☀️ Light';
+}
+const cursor = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  cursorDot.style.left = e.clientX + 'px';
+  cursorDot.style.top = e.clientY + 'px';
+});
+const canvas3d = document.getElementById('canvas3d');
+const ctx3d = canvas3d.getContext('2d');
+canvas3d.width = window.innerWidth;
+canvas3d.height = window.innerHeight;
+const particles = [];
+for (let i = 0; i < 120; i++) {
+  particles.push({ x: Math.random()*canvas3d.width, y: Math.random()*canvas3d.height, z: Math.random()*1000, vx: (Math.random()-0.5)*0.5, vy: (Math.random()-0.5)*0.5, vz: (Math.random()-0.5)*2, size: Math.random()*2+0.5, color: ['#00d4ff','#7c3aed','#10b981'][Math.floor(Math.random()*3)] });
+}
+function animateParticles() {
+  ctx3d.clearRect(0,0,canvas3d.width,canvas3d.height);
+  particles.forEach((p,i) => {
+    p.x+=p.vx; p.y+=p.vy; p.z+=p.vz;
+    if(p.x<0||p.x>canvas3d.width) p.vx*=-1;
+    if(p.y<0||p.y>canvas3d.height) p.vy*=-1;
+    if(p.z<1||p.z>1000) p.vz*=-1;
+    const scale=600/(600+p.z);
+    const px=p.x*scale+canvas3d.width*(1-scale)/2;
+    const py=p.y*scale+canvas3d.height*(1-scale)/2;
+    const alpha=scale*0.6;
+    ctx3d.beginPath();
+    ctx3d.arc(px,py,p.size*scale,0,Math.PI*2);
+    ctx3d.fillStyle=p.color+Math.floor(alpha*255).toString(16).padStart(2,'0');
+    ctx3d.fill();
+    particles.slice(i+1).forEach(p2 => {
+      const dx=px-(p2.x*600/(600+p2.z)+canvas3d.width*(1-600/(600+p2.z))/2);
+      const dy=py-(p2.y*600/(600+p2.z)+canvas3d.height*(1-600/(600+p2.z))/2);
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<100){ ctx3d.beginPath(); ctx3d.moveTo(px,py); ctx3d.lineTo(px-dx,py-dy); ctx3d.strokeStyle=`rgba(0,212,255,${0.15*(1-dist/100)})`; ctx3d.lineWidth=0.5; ctx3d.stroke(); }
+    });
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+window.addEventListener('resize',()=>{ canvas3d.width=window.innerWidth; canvas3d.height=window.innerHeight; });
+const sphereCanvas=document.getElementById('skillSphere');
+const sCtx=sphereCanvas.getContext('2d');
+const skills3d=['Python','Power BI','Urban Dev','FinTech','React','Data','GIS','SQL','Excel','Strategy','Mombasa','Kenya','East Africa','PayAssure','3D'];
+let sphereAngle=0, mouseX=0, mouseY=0;
+sphereCanvas.addEventListener('mousemove',e=>{ const rect=sphereCanvas.getBoundingClientRect(); mouseX=(e.clientX-rect.left-190)/190; mouseY=(e.clientY-rect.top-190)/190; });
+function drawSphere() {
+  sCtx.clearRect(0,0,380,380);
+  const cx=190,cy=190,r=150;
+  const points=skills3d.map((skill,i)=>{ const phi=Math.acos(-1+(2*i)/skills3d.length); const theta=Math.sqrt(skills3d.length*Math.PI)*phi+sphereAngle+mouseX; const x=cx+r*Math.sin(phi)*Math.cos(theta); const y=cy+r*Math.sin(phi)*Math.sin(theta)*0.4+mouseY*20; const z=r*Math.cos(phi); return{x,y,z,skill}; });
+  points.sort((a,b)=>a.z-b.z);
+  points.forEach(p=>{ const scale=(p.z+r)/(2*r); const alpha=0.3+scale*0.7; const fontSize=10+scale*6; sCtx.font=`${Math.round(fontSize)}px Space Grotesk`; sCtx.fillStyle=scale>0.6?`rgba(0,212,255,${alpha})`:`rgba(124,58,237,${alpha})`; sCtx.textAlign='center'; sCtx.fillText(p.skill,p.x,p.y); });
+  sphereAngle+=0.005;
+  requestAnimationFrame(drawSphere);
+}
+drawSphere();
+function drawProjectAnim(canvasId,type) {
+  const c=document.getElementById(canvasId); if(!c) return;
+  const ctx=c.getContext('2d'); let t=0;
+  function draw() {
+    ctx.clearRect(0,0,c.width,c.height);
+    if(type===1){ for(let i=0;i<5;i++){ const y=40+i*30; const w=50+Math.sin(t*0.05+i)*30+i*30; ctx.fillStyle=`rgba(0,212,255,${0.3+i*0.1})`; ctx.fillRect(30,y,w,8); ctx.fillStyle='rgba(0,212,255,0.8)'; ctx.beginPath(); ctx.arc(30+w,y+4,5,0,Math.PI*2); ctx.fill(); } ctx.fillStyle='rgba(0,212,255,0.15)'; ctx.font='bold 48px Space Grotesk'; ctx.fillText('KES',180,120); }
+    else if(type===2){ const buildings=[30,50,70,100,60,40,80,55,45,65]; buildings.forEach((h,i)=>{ const bh=h+Math.sin(t*0.03+i*0.5)*5; ctx.fillStyle=`rgba(16,185,129,${0.3+i*0.05})`; ctx.fillRect(20+i*32,200-bh,24,bh); ctx.fillStyle='rgba(16,185,129,0.8)'; ctx.fillRect(28+i*32,200-bh-10,8,10); }); ctx.fillStyle='rgba(16,185,129,0.2)'; ctx.fillRect(0,200,340,5); }
+    else { const vals=[60,80,45,90,70,55].map((v,i)=>v+Math.sin(t*0.04+i)*10); vals.forEach((v,i)=>{ const grad=ctx.createLinearGradient(0,0,0,200); grad.addColorStop(0,'rgba(124,58,237,0.9)'); grad.addColorStop(1,'rgba(0,212,255,0.3)'); ctx.fillStyle=grad; ctx.fillRect(30+i*50,200-v,30,v); }); }
+    t++; requestAnimationFrame(draw);
+  }
+  draw();
+}
+setTimeout(()=>{ drawProjectAnim('proj1canvas',1); drawProjectAnim('proj2canvas',2); drawProjectAnim('proj3canvas',3); },500);
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('visible'); const bars=entry.target.querySelectorAll('.skill-fill'); bars.forEach(bar=>{ bar.style.width=bar.dataset.width+'%'; }); const numbers=entry.target.querySelectorAll('.stat-number'); numbers.forEach(el=>{ const target=parseInt(el.dataset.target); let current=0; const step=target/60; const timer=setInterval(()=>{ current+=step; if(current>=target){ el.textContent=target+'+'; clearInterval(timer); } else el.textContent=Math.floor(current); },25); }); } }); },{threshold:0.15});
+reveals.forEach(el=>observer.observe(el));
+function submitForm(e) {
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='Sending...';
+  setTimeout(()=>{ document.getElementById('formSuccess').style.display='block'; btn.textContent='Message Sent ✓'; btn.style.background='linear-gradient(135deg, #10b981, #059669)'; e.target.reset(); },1500);
+}
+</script>
+</body>
+</html>
